@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qianyu.strategy.mapper.StrategyMapper">
+
+    <select id="selectByStatus" resultType="com.qianyu.strategy.entity.Strategy">
+        SELECT id, name, type, config, status, description, deleted, created_time, updated_time
+        FROM strategy
+        WHERE deleted = 0 AND status = #{status}
+        ORDER BY created_time DESC
+    </select>
+
+</mapper>
